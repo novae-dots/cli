@@ -136,14 +136,14 @@ private slots:
         QCOMPARE(result.exit, 0);
         QVERIFY(result.out.contains(u"caelestia: light, dark\n"_s));
         QVERIFY(result.out.contains(u"catppuccin: dark, light\n"_s));
-        QVERIFY(result.out.contains(u"dracula: dark\n"_s));
+        QVERIFY(result.out.contains(u"nord: dark\n"_s));
     }
 
     void listsNamesAndModesJson() {
         const auto result = list({ .names = true, .modes = true }, true);
         QCOMPARE(result.exit, 0);
         const auto schemes = result.json().value(u"schemes"_s).toArray();
-        QCOMPARE(entry(schemes, u"dracula"_s).value(u"modes"_s).toArray(), QJsonArray{ u"dark"_s });
+        QCOMPARE(entry(schemes, u"nord"_s).value(u"modes"_s).toArray(), QJsonArray{ u"dark"_s });
     }
 
     void listsFlavoursAndModes() {

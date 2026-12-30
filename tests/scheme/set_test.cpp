@@ -71,8 +71,8 @@ private slots:
     }
 
     void defaultsFlavourAndMode() {
-        QCOMPARE(set({ .name = u"gruvbox"_s }).out, u"Scheme set to gruvbox (hard, dark)\n"_s);
-        verifyCurrent(u"gruvbox"_s, u"hard"_s, Mode::Dark);
+        QCOMPARE(set({ .name = u"onedark"_s }).out, u"Scheme set to onedark (default, dark)\n"_s);
+        verifyCurrent(u"onedark"_s, u"default"_s, Mode::Dark);
     }
 
     void keepsCurrentFlavourWhenAvailable() {
@@ -127,10 +127,10 @@ private slots:
     }
 
     void warnsOnUnknownFlavour() {
-        const auto result = set({ .name = u"catppuccin"_s, .flavour = u"nope"_s });
+        const auto result = set({ .name = u"onedark"_s, .flavour = u"nope"_s });
         QCOMPARE(result.exit, 0);
-        QCOMPARE(result.err, u"\"nope\" is not a flavour of scheme catppuccin\n"_s);
-        verifyCurrent(u"catppuccin"_s, u"frappe"_s, Mode::Dark);
+        QCOMPARE(result.err, u"\"nope\" is not a flavour of scheme onedark\n"_s);
+        verifyCurrent(u"onedark"_s, u"default"_s, Mode::Dark);
     }
 
     void warnsOnUnknownMode() {
